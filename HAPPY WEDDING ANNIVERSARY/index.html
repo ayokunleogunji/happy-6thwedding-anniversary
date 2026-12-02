@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2B1714">
+  <meta name="description" content="A luxurious 6th wedding anniversary celebration.">
+  <title>Happy 6th Wedding Anniversary</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="intro" id="intro" Zrole="dialog" aria-modal="true" aria-label="Anniversary invitation">
+    <canvas id="introParticles" aria-hidden="true"></canvas>
+    <button class="skip-intro" id="skipIntro" type="button"></button>
+    <div class="intro-content">
+      <div class="envelope-wrap" id="openEnvelope" role="button" tabindex="0" aria-label="Open anniversary envelope">
+        <div class="envelope-shadow"></div>
+        <div class="envelope">
+          <div class="envelope-back"></div>
+          <div class="letter" id="letter">
+            <div class="letter-border">
+              <span class="letter-monogram">6</span>
+              <p id="letterReveal"></p>
+            </div>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"><span class="flap-pattern"></span></div>
+          <button class="wax-seal" id="waxSeal" type="button" aria-label="Open envelope"><span>♥</span></button>
+        </div>
+        <div class="envelope-copy">
+          <p class="envelope-eyebrow" id="envelopeEyebrow"></p>
+          <h1 id="envelopeTitle"></h1>
+          <p id="envelopePrompt"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="mainSite" aria-hidden="true">
+    <nav class="navbar" id="navbar" aria-label="Main navigation">
+      <a class="nav-brand" href="#hero" id="navBrand"></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <div class="nav-links" id="navLinks"></div>
+      <button class="music-toggle" id="musicToggle" type="button" aria-label="Turn music on" aria-pressed="false"><span class="music-bars"><i></i><i></i><i></i></span><span id="musicLabel">Music Off</span></button>
+    </nav>
+
+    <section class="hero" id="hero">
+      <canvas id="heroParticles" aria-hidden="true"></canvas>
+      <div class="hero-glow"></div>
+      <div class="hero-image" role="img" aria-label="Photograph of the couple celebrating together"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow" id="heroEyebrow"></p>
+        <h1 id="heroTitle"></h1>
+        <p class="hero-description" id="heroDescription"></p>
+        <a class="scroll-cue" href="#husband"><span id="scrollText"></span><b>↓</b></a>
+      </div>
+      <div class="anniversary-number" aria-label="Six"><span>6</span></div>
+    </section>
+
+    <section class="story-section husband-section" id="husband">
+      <div class="section-orb"></div>
+      <div class="story-grid">
+        <div class="portrait-wrap reveal image-reveal">
+          <div class="portrait-frame"><img src="husband.jpg" alt="Husband in elegant traditional attire" loading="lazy"></div>
+          <span class="portrait-caption">Gracious • Generous • Exceptional</span>
+        </div>
+        <article class="story-card reveal">
+          <span class="quote-mark">“</span>
+          <p class="eyebrow" id="husbandEyebrow"></p>
+          <h2 id="husbandHeading"></h2>
+          <div class="gold-rule"></div>
+          <p class="story-message" id="husbandMessage"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="story-section wife-section" id="wife">
+      <div class="story-grid reverse">
+        <div class="portrait-wrap wife-portrait reveal image-reveal">
+          <div class="portrait-frame"><img src="wife.jpg" alt="Wife smiling in beautiful traditional attire" loading="lazy"></div>
+          <span class="portrait-caption">Joyful • Strong • Beautiful</span>
+        </div>
+        <article class="story-card reveal">
+          <span class="quote-mark">“</span>
+          <p class="eyebrow" id="wifeEyebrow"></p>
+          <h2 id="wifeHeading"></h2>
+          <div class="gold-rule"></div>
+          <p class="story-message" id="wifeMessage"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="couple-section" id="couple">
+      <canvas id="coupleParticles" aria-hidden="true"></canvas>
+      <div class="couple-inner">
+        <div class="couple-copy reveal">
+          <p class="eyebrow" id="coupleEyebrow"></p>
+          <h2 id="coupleHeading"></h2>
+          <p id="coupleMessage"></p>
+        </div>
+        <div class="couple-visual reveal image-reveal">
+          <div class="couple-image"><img src="couple.jpg" alt="The couple together holding a bouquet" loading="lazy"></div>
+          <div class="large-six" aria-label="Six">6</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-section" id="message">
+      <div class="final-ornament">❧</div>
+      <div class="final-copy reveal">
+        <p class="eyebrow" id="finalEyebrow"></p>
+        <h2 id="finalHeading"></h2>
+        <div class="gold-rule centered"></div>
+        <p class="blessing" id="finalBlessing"></p>
+        <p class="closing" id="finalClosing"></p>
+        <strong id="finalAnniversary"></strong>
+      </div>
+    </section>
+
+    <section class="reply-section" id="reply">
+      <div class="reply-card reveal">
+        <div class="reply-heading">
+          <p class="eyebrow" id="formEyebrow"></p>
+          <h2 id="formHeading"></h2>
+          <p id="formDescription"></p>
+        </div>
+        <form id="replyForm" novalidate>
+          <div class="field">
+            <label for="visitorName">Name</label>
+            <input id="visitorName" name="name" type="text" autocomplete="name" maxlength="80">
+            <small class="error" id="nameError"></small>
+          </div>
+          <div class="field">
+            <label for="visitorMessage">Message</label>
+            <textarea id="visitorMessage" name="message" rows="5" maxlength="1000"></textarea>
+            <small class="error" id="messageError"></small>
+          </div>
+          <div class="field">
+            <label for="messageCategory" id="categoryLabel"></label>
+            <select id="messageCategory" name="category"></select>
+          </div>
+          <button class="whatsapp-button" id="whatsappButton" type="submit"><span class="whatsapp-icon">◉</span><span id="buttonText"></span></button>
+          <p class="form-note" id="formPrivacy"></p>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <span class="footer-heart" aria-hidden="true">♥</span>
+      <p id="footerPrimary"></p>
+      <p id="footerSecondary"></p>
+    </footer>
+  </main>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+  <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
